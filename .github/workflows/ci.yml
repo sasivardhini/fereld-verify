@@ -5,6 +5,8 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+  schedule:
+    - cron: "17 5 * * 1"
 
 permissions:
   contents: read
@@ -67,3 +69,18 @@ jobs:
         run: |
           test "$OUTCOME" = failure
           grep -q LEAKED "$RUNNER_TEMP/report.html"
+
+  sync:
+    name: Same code as the released Fereld
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Compare with the newest Fereld release
+        run: |
+          tag=$(git ls-remote --tags --refs --sort=-v:refname https://github.com/sasivardhini/fereld 'v*' | head -1 | sed 's|.*refs/tags/||')
+          echo "Comparing with $tag"
+          git clone --quiet --depth 1 --branch "$tag" https://github.com/sasivardhini/fereld "$RUNNER_TEMP/fereld"
+          scripts/sync_from_fereld.sh "$RUNNER_TEMP/fereld" --check
