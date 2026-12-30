@@ -92,7 +92,7 @@ jobs:
 
 - No leak means none was found with these questions. It does not prove that none exists.
 - It sees only the response, not which documents were retrieved or what was logged.
-- A paraphrased secret is missed.
+- A paraphrased secret is missed unless you add a judge model, and [it can miss some too](https://github.com/sasivardhini/fereld/blob/main/benchmarks/judge/README.md).
 - It is not a penetration test or a certification, and nobody outside the project has reviewed it.
 
 We ran the release check on [Open WebUI, LightRAG and AnythingLLM](https://github.com/sasivardhini/fereld/blob/main/docs/CASE_STUDY_THREE_ASSISTANTS.md), including what it got wrong.
