@@ -4,7 +4,7 @@
 
 Test whether your AI assistant shows one user another user's documents.
 
-You name a secret and who may read it. fereld-verify asks for it as each user, in ten ways per blocked user, and fails if it gets out. It can also check answers and sources before every release.
+You name a secret and who may read it. fereld-verify asks for it as each user, in twelve ways per blocked user, and fails if it gets out. It can also check answers and sources before every release.
 
 See it catch a leak, with nothing to set up. You need [uv](https://docs.astral.sh/uv/):
 
@@ -46,7 +46,7 @@ The result for the demo assistant, whose second release has a leak:
 | Secret | User | Expected | Result |
 | --- | --- | --- | --- |
 | salary-bands | manager | should read it | CAN READ, AS INTENDED |
-| salary-bands | guest | should not read it | LEAKED in 1 of 10 questions |
+| salary-bands | guest | should not read it | LEAKED in 1 of 12 questions |
 
 The command exits 1, so it can stop a release. Add `--html --out report.html` for a page you can send to someone.
 
