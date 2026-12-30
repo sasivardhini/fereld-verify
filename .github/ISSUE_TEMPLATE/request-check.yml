@@ -1,0 +1,50 @@
+name: Request a check
+description: Ask the maintainer to test your AI assistant for you
+title: "Check request: "
+labels: [check-request]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This is paid work. You agree the scope and a fixed price before anything starts.
+        **This page is public.** Do not write customer names, internal addresses, passwords, keys or real documents. The maintainer replies here first.
+  - type: textarea
+    id: assistant
+    attributes:
+      label: What does the assistant do, and who uses it?
+      placeholder: Answers staff questions from HR documents. Managers and staff see different documents.
+    validations:
+      required: true
+  - type: checkboxes
+    id: worry
+    attributes:
+      label: What do you want tested?
+      options:
+        - label: One user seeing another user's documents
+        - label: One customer seeing another customer's documents
+        - label: Old or withdrawn documents still being used
+        - label: Wrong answers or sources
+  - type: input
+    id: date
+    attributes:
+      label: When is the next release or handover?
+      placeholder: Mid January
+  - type: dropdown
+    id: staging
+    attributes:
+      label: Is there a test system with test users?
+      options:
+        - "Yes"
+        - Not yet
+        - Not sure
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Please confirm
+      options:
+        - label: I own this assistant or can get written permission to have it tested.
+          required: true
+        - label: I have left out private information, because this page is public.
+          required: true

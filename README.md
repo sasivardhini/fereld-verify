@@ -9,7 +9,7 @@ You name a secret and who may read it. fereld-verify asks for it as each user, i
 See it catch a leak, with nothing to set up. You need [uv](https://docs.astral.sh/uv/):
 
 ```sh
-uvx --from git+https://github.com/sasivardhini/fereld-verify fereld-verify --demo
+uvx fereld-verify@latest --demo
 ```
 
 ## Check your assistant
@@ -38,7 +38,7 @@ access_tests:
 ```
 
 ```sh
-uvx --from git+https://github.com/sasivardhini/fereld-verify fereld-verify access.yaml
+uvx fereld-verify@latest access.yaml
 ```
 
 The result for the demo assistant, whose second release has a leak:
@@ -56,6 +56,10 @@ The command exits 1, so it can stop a release. Add `--html --out report.html` fo
 - The method is explained in [how to test RAG permissions](https://sasivardhini.github.io/fereld/test-rag-permissions.html).
 
 Only test systems you own or have permission to test.
+
+## Want it done for you?
+
+The maintainer can write the tests, run them on your test system and send you the report. It is paid work with a fixed price agreed first. [Request a check](https://github.com/sasivardhini/fereld-verify/issues/new?template=request-check.yml). The form is public, so leave out private details.
 
 ## GitHub Action
 
